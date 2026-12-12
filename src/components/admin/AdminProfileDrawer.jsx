@@ -355,9 +355,20 @@ export function AdminProfileDrawer({
               <DetailSection icon={User} title="1. Basic & Social Details">
                 <DetailField label="Profile Created For" value={registration.profileFor} />
                 <DetailField label="Date of Birth" value={registration.dateOfBirth} />
-                <DetailField label="Religion" value={registration.religion} maroon />
-                <DetailField label="Community Category" value={registration.community} />
-                <DetailField label="Caste" value={registration.caste || registration.casteReligion} maroon />
+                <DetailField
+                  label="Religion"
+                  value={registration.religion === 'Other' ? (registration.customReligion || 'Other') : registration.religion}
+                  maroon
+                />
+                <DetailField
+                  label="Community Category"
+                  value={registration.community === 'Other' ? (registration.customCommunity || 'Other') : registration.community}
+                />
+                <DetailField
+                  label="Caste"
+                  value={(registration.caste && registration.caste.includes('Other')) ? (registration.customCaste || registration.caste) : (registration.caste || registration.casteReligion)}
+                  maroon
+                />
                 <DetailField label="Subcaste / Division" value={registration.subCaste} />
                 <DetailField label="Location / Address" value={registration.location} />
                 <DetailField label="Native Place" value={registration.nativePlace} />

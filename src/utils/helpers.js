@@ -121,7 +121,7 @@ export function validateStep(stepNumber, formData) {
       errors.customLagnam = 'Please specify Lagnam';
     }
 
-    if ((formData.dosham === 'Other' || formData.dosham === 'Other Dosham') && (!formData.customDosham || formData.customDosham.trim().length < 2)) {
+    if ((formData.dosham === 'Other' || formData.dosham === 'Other Dosham' || (formData.dosham && formData.dosham.includes('Other'))) && (!formData.customDosham || formData.customDosham.trim().length < 2)) {
       errors.customDosham = 'Please specify Dosham details';
     }
   }
@@ -141,6 +141,11 @@ export function validateStep(stepNumber, formData) {
   if (stepNumber === 5) {
     if (!formData.religion) {
       errors.religion = 'Please select Religion';
+    } else if (formData.religion === 'Other' && (!formData.customReligion || formData.customReligion.trim().length < 2)) {
+      errors.customReligion = 'Please specify your Religion';
+    }
+    if (formData.community === 'Other' && (!formData.customCommunity || formData.customCommunity.trim().length < 2)) {
+      errors.customCommunity = 'Please specify your Community Category';
     }
     if (!formData.caste) {
       errors.caste = 'Please select Caste / Community';

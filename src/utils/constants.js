@@ -434,6 +434,7 @@ export const getCastesForReligion = (religion) => {
   if (religion === 'Sikh') return SIKH_CASTES;
   if (religion === 'Buddhist') return ['Buddhist - Navayana', 'Buddhist - Others', 'Caste No Bar', 'Other / Not Listed (பிற பிரிவு)'];
   if (religion === 'Inter-Religion') return ['Inter-Caste (கலப்பு சாதி)', 'Caste No Bar (சாதி தடையில்லை)', 'Other / Not Listed (பிற பிரிவு)'];
+  if (religion === 'Other') return ['Caste No Bar (சாதி தடையில்லை)', 'Other / Not Listed (பிற சாதி)'];
   return HINDU_CASTES;
 };
 
@@ -476,7 +477,9 @@ export const INITIAL_FORM_STATE = {
 
   // Step 5: Religion, Caste & Location
   religion: 'Hindu',
+  customReligion: '',
   community: '',
+  customCommunity: '',
   caste: '',
   subCaste: '',
   customCaste: '',

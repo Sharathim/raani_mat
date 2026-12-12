@@ -45,7 +45,7 @@ export function RegisterPage() {
     const saved = sessionStorage.getItem('rani_matrimony_form_draft');
     if (saved) {
       try {
-        return JSON.parse(saved);
+        return { ...INITIAL_FORM_STATE, ...JSON.parse(saved) };
       } catch {
         return INITIAL_FORM_STATE;
       }
@@ -98,6 +98,17 @@ export function RegisterPage() {
         updated.customDosham = '';
       }
 
+      // Reset custom fields if user selects a standard option
+      if (name === 'religion' && value !== 'Other') {
+        updated.customReligion = '';
+      }
+      if (name === 'community' && value !== 'Other') {
+        updated.customCommunity = '';
+      }
+      if (name === 'caste' && !value.includes('Other')) {
+        updated.customCaste = '';
+      }
+
       // Reset caste if religion changes and current caste isn't in new religion list
       if (name === 'religion') {
         const validCastes = getCastesForReligion(value);
@@ -108,7 +119,10 @@ export function RegisterPage() {
       }
 
       // Keep composite casteReligion in sync
-      const currentRel = name === 'religion' ? value : (updated.religion || 'Hindu');
+      const currentRelVal = name === 'religion' ? value : (updated.religion || 'Hindu');
+      const currentRel = currentRelVal === 'Other' && (updated.customReligion || name === 'customReligion')
+        ? (name === 'customReligion' ? value : updated.customReligion)
+        : currentRelVal;
       const currentCasteVal = name === 'caste' ? value : (updated.caste || '');
       const activeCaste = currentCasteVal.includes('Other') && (updated.customCaste || name === 'customCaste')
         ? (name === 'customCaste' ? value : updated.customCaste)
@@ -647,24 +661,54 @@ export function RegisterPage() {
                   </h4>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem' }}>
-                    <SelectField
-                      label="Religion (மதம்)"
-                      name="religion"
-                      value={formData.religion || 'Hindu'}
-                      onChange={handleChange}
-                      options={RELIGIONS}
-                      required
-                      error={errors.religion}
-                    />
+                    <div>
+                      <SelectField
+                        label="Religion (மதம்)"
+                        name="religion"
+                        value={formData.religion || 'Hindu'}
+                        onChange={handleChange}
+                        options={RELIGIONS}
+                        required
+                        error={errors.religion}
+                      />
+                      {formData.religion === 'Other' && (
+                        <div style={{ marginTop: '0.6rem' }}>
+                          <FormField
+                            label="Specify Religion (மதத்தை குறிப்பிடவும்)"
+                            name="customReligion"
+                            value={formData.customReligion || ''}
+                            onChange={handleChange}
+                            placeholder="Enter your religion"
+                            required
+                            error={errors.customReligion}
+                          />
+                        </div>
+                      )}
+                    </div>
 
-                    <SelectField
-                      label="Community Category (பிரிவு)"
-                      name="community"
-                      value={formData.community}
-                      onChange={handleChange}
-                      options={COMMUNITY_CATEGORIES}
-                      placeholder="-- Select Community Category --"
-                    />
+                    <div>
+                      <SelectField
+                        label="Community Category (பிரிவு)"
+                        name="community"
+                        value={formData.community}
+                        onChange={handleChange}
+                        options={COMMUNITY_CATEGORIES}
+                        placeholder="-- Select Community Category --"
+                      />
+                      {formData.community === 'Other' && (
+                        <div style={{ marginTop: '0.6rem' }}>
+                          <FormField
+                            label="Specify Community Category (பிரிவை குறிப்பிடவும்)"
+                            name="customCommunity"
+                            value={formData.customCommunity || ''}
+                            onChange={handleChange}
+                            placeholder="Enter your community category"
+                            required
+                            error={errors.customCommunity}
+                          />
+                        </div>
+                      )}
+                    </div>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '1rem', marginTop: '1rem' }}>

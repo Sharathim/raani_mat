@@ -88,6 +88,20 @@ export function AdminCandidateNewPage() {
               dsh = 'Other';
             }
 
+            let rel = data.religion || 'Hindu';
+            let cRel = data.customReligion || '';
+            if (rel && rel !== 'Other' && !RELIGIONS.some((r) => r.value === rel)) {
+              cRel = rel;
+              rel = 'Other';
+            }
+
+            let comm = data.community || '';
+            let cComm = data.customCommunity || '';
+            if (comm && comm !== 'Other' && !COMMUNITY_CATEGORIES.some((c) => c.value === comm)) {
+              cComm = comm;
+              comm = 'Other';
+            }
+
             setFormData((prev) => ({
               ...prev,
               ...data,
@@ -99,6 +113,10 @@ export function AdminCandidateNewPage() {
               customLagnam: cLag,
               dosham: dsh,
               customDosham: cDsh,
+              religion: rel,
+              customReligion: cRel,
+              community: comm,
+              customCommunity: cComm,
               maritalStatus: data.maritalStatus === 'Never Married' ? 'Single' : (data.maritalStatus || 'Single')
             }));
           }
@@ -147,6 +165,17 @@ export function AdminCandidateNewPage() {
         updated.customDosham = '';
       }
 
+      // Clear custom social fields if user selects a standard option
+      if (name === 'religion' && value !== 'Other') {
+        updated.customReligion = '';
+      }
+      if (name === 'community' && value !== 'Other') {
+        updated.customCommunity = '';
+      }
+      if (name === 'caste' && !value.includes('Other')) {
+        updated.customCaste = '';
+      }
+
       // Reset caste if religion changes and current caste isn't in new religion list
       if (name === 'religion') {
         const validCastes = getCastesForReligion(value);
@@ -157,7 +186,10 @@ export function AdminCandidateNewPage() {
       }
 
       // Keep composite casteReligion in sync
-      const currentRel = name === 'religion' ? value : (updated.religion || 'Hindu');
+      const currentRelVal = name === 'religion' ? value : (updated.religion || 'Hindu');
+      const currentRel = currentRelVal === 'Other' && (updated.customReligion || name === 'customReligion')
+        ? (name === 'customReligion' ? value : updated.customReligion)
+        : currentRelVal;
       const currentCasteVal = name === 'caste' ? value : (updated.caste || '');
       const activeCaste = currentCasteVal.includes('Other') && (updated.customCaste || name === 'customCaste')
         ? (name === 'customCaste' ? value : updated.customCaste)
@@ -795,6 +827,19 @@ export function AdminCandidateNewPage() {
                         <option key={r.value} value={r.value}>{r.label}</option>
                       ))}
                     </select>
+                    {formData.religion === 'Other' && (
+                      <div style={{ marginTop: '0.4rem' }}>
+                        <input
+                          type="text"
+                          name="customReligion"
+                          value={formData.customReligion || ''}
+                          onChange={handleChange}
+                          placeholder="Specify custom religion"
+                          className="admin-form-input"
+                          style={{ borderColor: 'var(--gold-500)', backgroundColor: '#fffdfa' }}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="admin-form-group">
@@ -810,6 +855,19 @@ export function AdminCandidateNewPage() {
                         <option key={c.value} value={c.value}>{c.label}</option>
                       ))}
                     </select>
+                    {formData.community === 'Other' && (
+                      <div style={{ marginTop: '0.4rem' }}>
+                        <input
+                          type="text"
+                          name="customCommunity"
+                          value={formData.customCommunity || ''}
+                          onChange={handleChange}
+                          placeholder="Specify custom community category"
+                          className="admin-form-input"
+                          style={{ borderColor: 'var(--gold-500)', backgroundColor: '#fffdfa' }}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <div className="admin-form-group">

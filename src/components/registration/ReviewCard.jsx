@@ -190,11 +190,15 @@ export function ReviewCard({ formData, onConsentToggle, isSubmitting }) {
           </h4>
           <div style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: '0.35rem', fontSize: '0.85rem' }}>
             <span style={{ color: 'var(--muted)' }}>Religion:</span>
-            <strong>{formData.religion || 'Hindu'}</strong>
+            <strong>
+              {formData.religion === 'Other' ? (formData.customReligion || 'Other') : (formData.religion || 'Hindu')}
+            </strong>
             {formData.community && (
               <>
                 <span style={{ color: 'var(--muted)' }}>Community:</span>
-                <span>{formData.community}</span>
+                <span>
+                  {formData.community === 'Other' ? (formData.customCommunity || 'Other') : formData.community}
+                </span>
               </>
             )}
             <span style={{ color: 'var(--muted)' }}>Caste:</span>

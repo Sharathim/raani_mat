@@ -557,9 +557,9 @@ export async function generateCandidateBioDataPdf(candidate) {
 
   // --- SECTION 4: PERSONAL & COMMUNITY INFORMATION ---
   renderSectionCard('Personal & Community Information', [
-    { label: 'Religion', value: candidate.religion || 'Hindu' },
-    { label: 'Caste / Community', value: candidate.caste || candidate.casteReligion || '—' },
-    { label: 'Subcaste / Division', value: candidate.subCaste || candidate.community || '—' },
+    { label: 'Religion', value: candidate.religion === 'Other' ? (candidate.customReligion || 'Other') : (candidate.religion || 'Hindu') },
+    { label: 'Caste / Community', value: (candidate.caste && candidate.caste.includes('Other')) ? (candidate.customCaste || candidate.caste) : (candidate.caste || candidate.casteReligion || '—') },
+    { label: 'Subcaste / Division', value: candidate.subCaste || (candidate.community === 'Other' ? (candidate.customCommunity || 'Other') : candidate.community) || '—' },
     { label: 'Height', value: candidate.height },
     { label: 'Native Place', value: candidate.nativePlace },
     { label: 'Current Location', value: candidate.location },
